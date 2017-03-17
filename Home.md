@@ -1,4 +1,4 @@
-### Program structure
+# Program structure
 
 An Islang program consists of 4 main parts:
 * [Imports](#import)
@@ -10,7 +10,7 @@ The order of these parts is important (*Will probably change in the future, if I
 Whitespace at the start of the line is important, as it indicates blocks and scopes. Consecutive lines indented the same amount are part of the same block, and probably the same scope as well. 
 Statements end with a newline, rather than a semicolon or any other symbol. This means you may not put newlines anywhere you want, as that will change the meaning of your program. There is an exception to this rule when declaring a list or an enum, as newlines between the delimiters (square brackets or brackets, respectively) will be ignored, for convenience.
 
-###### Comments
+### Comments
 Line comments start with a `#`, and block comments start with `/*` and end with `*/`. Additionally, block comments can be nested.
 ```
 # This is a line comment
@@ -18,7 +18,7 @@ Line comments start with a `#`, and block comments start with `/*` and end with 
 /* /* This is perfectly */ fine */
 ```
 
-### Variables
+# Variables
 
 Islang is a [typed language](# "Strongly? Dynamically? Weakly? I don't know, but there's types involved, and you type the typenames, alright?"). You declare a variable like so:
 
@@ -34,12 +34,12 @@ There are 6 different types:
 * `enum`: Enumeration. An enumeration.
 * `val`: Enumeration **val**ue. Represents an enumerator value.
 
-###### Numbers
+### Numbers
 Numbers are pretty easy. They are written like you'd write them in python, for example. `1`, `-27.2761` and `888888` are all possible values for numbers.
 ```
 num hours_spent -> 100
 ```
-###### Strings
+### Strings
 Strings are delimited by `""` quotes. There's no other way to indicate a string. You may escape special characters with `\`, like `\"` if you want to show a quote, or `\{` if you want to open a bracket. Additionally, `\n` is a newline (Which will probably mess with the program's output) and `\t` is a tab.
 
 Strings can also contain arbitrary values in them, which will be converted to string format when printed onto the screen. To do this, simply write the value in curly brackets inside the string, like so: 
@@ -47,7 +47,7 @@ Strings can also contain arbitrary values in them, which will be converted to st
 str some_string -> "String string string {some_variable} string string string {100003}"
 ```
 `some_variable` will be evaluated when the string has to be printed, and so will the number `100003`. If `some_variable` was, say, `1`, the string in the end will be `String string string 1 string string string 100003`.
-###### Booleans
+### Booleans
 Booleans hold a true/false value, or a probability. If they hold a probability, it will be evaluated once when needed. 
 `true` and `always` are keywords that signify a value of 1, or true. On the other hand, `false` and `never` mean 0, or false. These keywords always evaluate to the same.
 
@@ -58,7 +58,7 @@ Additionally, every value in a program can evaluate to either true or false. The
 ```
 bool warm -> 80%
 ```
-###### Lists
+### Lists
 Lists hold several values of the same type at once. To make a list, simply open square brackets, write your values separated by commas, and then close square brackets, like so:
 ```
 list colors -> ["Red", "Blue", "Yellow", "Green"]
@@ -74,7 +74,7 @@ List elements may also have a probability assigned to them, for use with the pic
 list colors_biased -> ["Red" ~ 5%, "Blue" ~ 85%, "Yellow" ~ 5%, "Green" ~ 5%]
 ```
 Probabilities count towards the list type (That is, you cannot mix elements with and without probabilities in a list, or have a list of lists, some with probabilities, some without)
-###### Enumerations
+### Enumerations
 Enumerations are simply a convenient way of storing arbitrary values that are related. To make one, simply open brackets, write your enumeration elements separated by commas, then close brackets, like so:
 ```
 enum colors -> {RED, BLUE, YELLOW, GREEN}
@@ -84,13 +84,13 @@ Enumerations can be made into lists with a *(TODO: THINK OF NAME !important)* ex
 ```
 list colors? -> colors{5%, 85%, 5%, 5%}
 ```
-###### Enumeration Values
+### Enumeration Values
 Enumeration values hold, well, enumeration values. They may only be assigned values from an enumeration. Pretty easy, right? 
 ```
 val color -> colors.BLUE
 ```
 
-### Blocks
+# Blocks
 The main part of an Islang program takes part in blocks. They contain all the "logic" to your program. There's 3 types of blocks, which all work exactly the same, and are only different in name and representation (As each will show its own type name on the console). These are: `location` blocks, `event` blocks and `contains` blocks.
 To declare a block, you may do it like so: 
 ```
@@ -119,9 +119,9 @@ Blocks also have internal properties that affect how they are shown in the conso
 - Appear chance: The chance the block and blocks belonging to this block will appear when showing the program. As mentioned, it can also be specified when declaring the block, in parenthesis: `location name(50%):`. The default is `100%`, or to always appear.
 - Color: The color the block and the associated strings will show on the console. The default is the console's default color.
 
-### Operators
+# Operators
 Islang has a bunch of operators, so for convenience I'll divide them in 3 categories: Boolean operators (which return a boolean), List operators (which operate on list) and other operators (Whose function is different from the others)
-###### Boolean operators
+### Boolean operators
 `x` and `y` represent arbitrary values.
 - `and`: And. The logical and, used like so: `x and y`. It will return true if both `x` and `y` evaluate to true, and false otherwise. 
 - `or`: Or. The logical or, used like so: `x or y`. It will return true if either `x` or `y` evaluates to true, and false otherwise.
@@ -129,22 +129,22 @@ Islang has a bunch of operators, so for convenience I'll divide them in 3 catego
 - `=`: Equals. The equality check, used like so: `x = y`. It will return true if `x` and `y` are both the same type and evaluate to the same value, and false otherwise. List are deep-compared element by element. 
 - `~=`: Not equals. The inequality check, used like so: `x ~= y`. It will return true if `x` and `y` are either different types or do not evaluate to the same value, and false otherwise. List are deep-compared element by element.
 
-###### List operators
+### List operators
 `x` and `y` represent arbitrary values. `l` represents an arbitrary list.
 - `*`: Pick. The biased pick, used like so: `l*x` or `x*l` or `*l` or `l*`. It will pick `x` elements from `l`, according to `l`'s element's probabilities if they have any, or randomly if they don't. If `x` is 1, it will return the picked value, if it's greater than 1 it will return a list with all chosen values. If `x` is not present, only 1 element will be picked.
 -`/`: Xpick. The biased, exclusive pick, used like so: `l/x` or `x/l` or `/l` or `l/`. It works exactly like the pick operator, except if it were to take more than one element it'll never pick the same element twice. As a consequence, you may never xpick more elements from a list than the size of the list.
 - `**`: Upick. The unbiased pick, used like so: `l**x` or `x**l` or `**l` or `l**`. It functions exactly like the pick operator, except it will ignore probabilities and always pick random elements.
 - `//`: Uxpick. The unbiased exclusive pick, used like so: `l//x` or `x//l` or `//l` or `l//`. Does the exact same thing as the xpick operator, except it will ignore probabilities.
 
-###### Other operators
+### Other operators
 - `::`: The special scope, or magic operator. It lets you access color names and other language built-ins. Use it like so: `::builtin_name`.
 - `->`: Is. Used to assign a value to a variable. Normally only used when declaring variables, as they need to be initialized immediately.
 - `~`: If. Context sensitive. Inside a list it assigns a probability to a list element. Outside of lists it can be used in cojunction with the `repr` keyword to make it conditional.
 
-### Keywords
-##### Global keywords
+# Keywords
+## Global keywords
 Global keywords may only be used in the outermost part of the program, or, in the global scope. There's only 2 global keywords.
-###### Import
+### Import
 The `import` keyword lets you call upon other files, to "import" their variables and blocks. It is used like so: `import name as alias` or `import "filename" as alias`, where `name` is the name of the file you want to import, without extension (it has to be in the same directory as the file that's being run), `filename` is the full name of a file to import (Can be a path, relative or absolute), and `alias` is the name with which to import the content, as if it were a block. If `as alias` is ommited, the content will be imported under the filename, without extension and without the path. 
 ```
 /* pi.isl */
@@ -161,10 +161,10 @@ num re_pi -> pi.pi
 list re_colors -> color_list.colors
 ```
 
-###### Generate
+### Generate
 The `generate` keyword is placed at the very end of a program, and it tells the program which block is the main block when it needs to print the program to the console. It is used like so: `generate block_name`, where `block_name` is the name of a block.
 
-###### Block keywords
+## Block keywords
 - `name`: To set the name of the block. Used like `name "Name of the block"`. Setting the name more than once per block is not allowed
 - `color`: To set the color of the block. Used like `color ::color_name`. Setting the color more than once per block is not allowed.
 - `appear`: To set the appearance chance of the block, if not already specified. Used like `appear chance`, where chance is a probability or a not-probability. Setting it more than once per block is not allowed.
@@ -191,6 +191,6 @@ The `generate` keyword is placed at the very end of a program, and it tells the 
   ```
 - `opts`: The opts keyword (Stands for "options") works similarly to `repr`, except it takes a list of strings (Of which it will print one as if picked by the `pick` operator). It cannot, however, have a condition attached. It is used like so: `opts ["Option 1", "Option 2", "Option 3"]`
 
-## CLI
+# CLI
 * `run`: Will run the interpreted program once
 * `exit`: Will exit the program
