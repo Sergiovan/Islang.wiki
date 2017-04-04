@@ -143,7 +143,7 @@ Islang has a bunch of operators, so for convenience I'll divide them in 3 catego
 
 # Keywords
 ## Global keywords
-Global keywords may only be used in the outermost part of the program, or, in the global scope. There's only 2 global keywords.
+Global keywords may be used in the outermost part of the program, as their functionality does not depend on being inside a block. There's only 2 global keywords.
 ### Import
 The `import` keyword lets you call upon other files, to "import" their variables and blocks. It is used like so: `import name as alias` or `import "filename" as alias`, where `name` is the name of the file you want to import, without extension (it has to be in the same directory as the file that's being run), `filename` is the full name of a file to import (Can be a path, relative or absolute), and `alias` is the name with which to import the content, as if it were a block. If `as alias` is ommited, the content will be imported under the filename, without extension and without the path. 
 ```
