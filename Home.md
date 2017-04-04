@@ -51,7 +51,7 @@ str some_string -> "String string string {some_variable} string string string {1
 Booleans hold a true/false value, or a probability. If they hold a probability, it will be evaluated once when needed. 
 `true` and `always` are keywords that signify a value of 1, or true. On the other hand, `false` and `never` mean 0, or false. These keywords always evaluate to the same.
 
-Probabilities exist in 2 main forms, percentages and [...not percentages](# "Note to self, think of name for these"). 
+Probabilities exist in 2 main forms, percentages and [...not percentages](#nowhere "Note to self, think of name for these"). 
 Percentages are written, as would be expected, in the form `X%`, for example, `50%` or `0%` or `8.3762%`. They will evaluate to true `X` percent of the time, that is, `X` times out of 100. 
 Non-percentages are written in the form `X^`, for example `50^`, `2^` or `1.004^`. They will evaluate to true `100/X` percent of the time, that is, 1 out of `X` times they're evaluated.
 Additionally, every value in a program can evaluate to either true or false. The number zero, an empty string, the boolean value `false` and the empty list evaluate to false. Everything else evaluates to true.
