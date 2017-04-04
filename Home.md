@@ -180,8 +180,9 @@ The `generate` keyword is placed at the very end of a program, and it tells the 
           num phi_2 -> pho # Can do too, using the aliased version
           num phi_3 -> sibling.phi # Also allowed
   ```
-- `repr`: The `repr` keyword (Stands for "representation") is used to show text on the console whenever the block it belongs to is printed. It's used like so `repr "Some string" ~ if_expr`, where `if_expr` is a value that evaluates to a boolean. If `~ if_expr` is not present, the string will always be printed to screen, otherwise it will only be printed if `if_expr` evaluates to true. 
-- `else`: Always used in conjunction with `repr`, and always used right after a conditional repr statement. Used like so `else repr "Some string" ~ if_expr`. An else repr statement will only be evaluated if the previous repr statement's `if_expr` was evaluated, **and** it evaluated to false. If the previous repr's statmenent condition was not evaluated (Which can happen if the previous statement is also an else repr statement) it won't be evaluated. This means that, for a group of consecutive else repr statements, plus the preceding single repr statement, only one will ever be printed to string.
+- `repr`: The `repr` keyword (Stands for "representation") is used to show text on the console whenever the block it belongs to is printed. It's used like so `repr "Some string" ~ if_expr`, where `if_expr` is a value that evaluates to a boolean. If `~ if_expr` is not present, the string will always be printed to screen, otherwise it will only be printed if `if_expr` evaluates to true. Repr accepts any expression as arguments.
+- `opts`: The opts keyword (Stands for "options") works similarly to `repr`, except it takes a list (Of which it will print one as if picked by the `pick` operator). It is used like so: `opts ["Option 1", "Option 2", "Option 3"]`
+- `else`: Always used in conjunction with `repr` or `opts`, and always used right after a conditional repr or opts statement. Used like so `else repr "Some string" ~ if_expr`. An else repr or opts statement will only be evaluated if the previous repr or opts statement's `if_expr` was evaluated, **and** it evaluated to false. If the previous repr or opts statmenent's condition was not evaluated (Which can happen if the previous statement is also an else repr or opts statement) it won't be evaluated. This means that, for a group of consecutive else repr or opts statements, plus the preceding single repr or opts statement, only one will ever be printed to string.
   ```
   repr "12 + 144 + 20" ~ 10%         # Only one
   else repr "+ 3 * sqrt(4)" ~ 20%    # of these
@@ -189,7 +190,6 @@ The `generate` keyword is placed at the very end of a program, and it tells the 
   else repr "9² + 0" ~ 40%           # eventually printed
   else repr "How's that for poetry?" # to console
   ```
-- `opts`: The opts keyword (Stands for "options") works similarly to `repr`, except it takes a list of strings (Of which it will print one as if picked by the `pick` operator). It cannot, however, have a condition attached. It is used like so: `opts ["Option 1", "Option 2", "Option 3"]`
 
 # CLI
 * `run`: Will run the interpreted program once
