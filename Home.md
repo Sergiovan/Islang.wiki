@@ -68,7 +68,7 @@ Ta-dah. Lists can hold other lists as well, as long as the lists are of the same
 list list_of_lists -> [[0,1,2,3], [4,5,6,7]]
 ```
 You might be tempted to declare an empty list with `[]`, but that won't work (Since there's absolutely no reason for empty lists). Don't try it, you'll make the interpreter sad.
-To access a list element, index it by writing the element number between brackets after the list, like `colors[0]`. Lists are 0-indexed, of course (As it should be). There's other ways to access elements discussed [here](#list_operators).
+To access a list element, index it by writing the element number between brackets after the list, like `colors[0]`. Lists are 0-indexed, of course (As it should be). There's other ways to access elements discussed [here](#list-operators).
 List elements may also have a probability assigned to them, for use with the pick operators. To assign a probability to an element of a list, write `~ probability` after it, like so:
 ```
 list colors_biased -> ["Red" ~ 5%, "Blue" ~ 85%, "Yellow" ~ 5%, "Green" ~ 5%]
